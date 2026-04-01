@@ -1,0 +1,47 @@
+<script lang="ts">
+    import logo from "$lib/assets/logonav.png";
+    import Icon from "@iconify/svelte";
+    
+    export let activeMenu;
+    let isOpen = false;
+</script>
+
+<nav class="fixed top-0 left-0 w-full flex justify-between items-center py-4 px-8 bg-[#151D31] bg-opacity-20 text-white z-50">
+    <img src="{logo}" alt="Logo" class="h-12"> 
+
+    <button class="block lg:hidden" on:click={() => isOpen = !isOpen}>
+        <Icon icon="ci:hamburger-lg" width="40" height="40"  style="color: #fff" />
+    </button>
+
+    <ul class="hidden lg:flex space-x-8 text-lg pr-28 items-center">
+        <li><a href="/member" class="hover:underline font-semibold font-inter"
+            class:underline={activeMenu === "Beranda"}>Beranda</a></li>
+        <li><a href="/member/kelas" class="hover:underline font-semibold font-inter"
+            class:underline={activeMenu === "Kelas"}>Kelas</a></li>
+        <li><a href="/member/acara" class="hover:underline font-semibold font-inter"
+            class:underline={activeMenu === "Acara"}>Acara</a></li>
+        <li><a href="/member/galeri" class="hover:underline font-semibold font-inter"
+            class:underline={activeMenu === "Galeri"}>Galeri</a></li>
+        <li><a href="/member/mitra" class="hover:underline font-semibold font-inter"
+            class:underline={activeMenu === "Mitra"}>Mitra</a></li>
+        <li><a href="/member/afiliasi" class="hover:underline font-semibold font-inter"
+            class:underline={activeMenu === "Afiliasi"}>Afiliasi</a></li>
+        <li><a href="/login" class="bg-orange-500 text-white font-inter px-10 py-2 rounded-md font-semibold hover:bg-orange-600">
+            Masuk
+        </a></li>
+    </ul>
+
+    {#if isOpen}
+    <ul class="absolute top-16 left-0 w-full bg-[#151D31] bg-opacity-90 text-center py-4 flex flex-col space-y-4 lg:hidden">
+        <li><a href="/member" class="hover:underline font-semibold font-inter" class:underline={activeMenu === "Beranda"}>Beranda</a></li>
+        <li><a href="/member/kelas" class="hover:underline font-semibold font-inter" class:underline={activeMenu === "Kelas"}>Kelas</a></li>
+        <li><a href="/member/acara" class="hover:underline font-semibold font-inter" class:underline={activeMenu === "Acara"}>Acara</a></li>
+        <li><a href="/member/galeri" class="hover:underline font-semibold font-inter" class:underline={activeMenu === "Galeri"}>Galeri</a></li>
+        <li><a href="/member/mitra" class="hover:underline font-semibold font-inter" class:underline={activeMenu === "Mitra"}>Mitra</a></li>
+        <li><a href="/member/afiliasi" class="hover:underline font-semibold font-inter" class:underline={activeMenu === "Afiliasi"}>Afiliasi</a></li>
+        <li><a href="/login" class="bg-orange-500 text-white font-inter px-10 py-2 rounded-md font-semibold hover:bg-orange-600">
+            Masuk
+        </a></li>
+    </ul>
+    {/if}
+</nav>
